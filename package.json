@@ -1,0 +1,26 @@
+{
+    "name": "olimp-laravel-lab3",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Лабораторная работа №3: MVC-фреймворк Laravel, Eloquent, CRUD и Laravel Mix",
+    "scripts": {
+        "dev": "mix",
+        "watch": "mix watch",
+        "build": "mix --production"
+    },
+    "dependencies": {
+        "@fortawesome/fontawesome-free": "^6.7.2",
+        "@popperjs/core": "^2.11.8",
+        "bootstrap": "^5.3.3",
+        "jquery": "^3.7.1"
+    },
+    "devDependencies": {
+        "autoprefixer": "^10.4.20",
+        "laravel-mix": "^6.0.49",
+        "postcss": "^8.4.49",
+        "resolve-url-loader": "^5.0.0",
+        "sass": "^1.83.0",
+        "sass-loader": "^12.6.0",
+        "webpack": "5.99.9"
+    }
+}
