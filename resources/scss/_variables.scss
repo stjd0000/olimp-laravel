@@ -1,0 +1,40 @@
+// Палитра из первой лабораторной работы
+$almond-cream: #EDE0D4;
+$desert-sand: #E6CCB2;
+$tan: #DDB892;
+$faded-copper: #B08968;
+$coffee-bean: #7F5539;
+$toffee-brown: #9C6644;
+
+$color-bg: $almond-cream;
+$color-header-bg: $coffee-bean;
+$color-text: #3D2B1F;
+$color-text-light: #FFFFFF;
+$color-btn: $toffee-brown;
+$color-danger: #8B2E2E;
+
+// Настройка переменных Bootstrap до импорта его SCSS
+$primary: $coffee-bean;
+$secondary: $faded-copper;
+$body-bg: $color-bg;
+$body-color: $color-text;
+$card-bg: $desert-sand;
+$border-color: rgba($coffee-bean, .18);
+$border-radius: .5rem;
+$border-radius-lg: .75rem;
+$font-family-sans-serif: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+$btn-border-radius: 2rem;
+$btn-padding-y: .6rem;
+$btn-padding-x: 1.35rem;
+$spacer: 1rem;
+
+// Шесть стандартных брейкпоинтов Bootstrap плюс собственный wide
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px,
+  wide: 1600px
+);

@@ -1,0 +1,24 @@
+// Небольшая SCSS-примесь для единого оформления карточек
+@mixin card-hover {
+  transition: transform .3s ease, box-shadow .3s ease;
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(61, 43, 31, .17);
+  }
+}
+
+// Панель с мягким фоном и тонкой рамкой
+@mixin soft-panel {
+  background: rgba($tan, .35);
+  border: 1px solid rgba($coffee-bean, .12);
+  border-radius: 1rem;
+}
+
+// Обрезка изображения по центру под заданные пропорции
+@mixin cover-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}

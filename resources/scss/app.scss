@@ -1,0 +1,236 @@
+@import "./variables";
+@import "./mixins";
+@import "bootstrap/scss/bootstrap";
+@import "@fortawesome/fontawesome-free/scss/fontawesome";
+@import "@fortawesome/fontawesome-free/scss/solid";
+
+:root {
+  --olimp-bg: #{$almond-cream};
+  --olimp-brown: #{$coffee-bean};
+  --olimp-accent: #{$toffee-brown};
+  --olimp-light: #{$tan};
+}
+
+html { scroll-behavior: smooth; }
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+}
+
+// ---------------------------------------------------------------------------
+// Навигация и подвал
+// ---------------------------------------------------------------------------
+.site-navbar, .site-footer { background: $color-header-bg; }
+.site-navbar {
+  padding-block: .75rem;
+  box-shadow: 0 2px 14px rgba(61, 43, 31, .18);
+}
+.navbar-brand { font-weight: 700; letter-spacing: .03em; }
+.brand-lightning { color: $tan; font-size: 1.6rem; }
+.site-navbar .nav-link {
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+  transition: color .2s ease, border-color .2s ease;
+  &:hover, &.active { color: $tan; border-bottom-color: $tan; }
+}
+
+.btn-accent {
+  color: white;
+  background: $color-btn;
+  border-color: $color-btn;
+  &:hover, &:focus { color: white; background: darken($color-btn, 8%); border-color: darken($color-btn, 8%); }
+}
+.btn-outline-brown {
+  color: $coffee-bean;
+  border-color: $coffee-bean;
+  &:hover, &:focus { color: white; background: $coffee-bean; border-color: $coffee-bean; }
+}
+.btn-outline-danger {
+  color: $color-danger;
+  border-color: $color-danger;
+  &:hover, &:focus { color: white; background: $color-danger; border-color: $color-danger; }
+}
+
+// ---------------------------------------------------------------------------
+// Заголовок страницы
+// ---------------------------------------------------------------------------
+.page-title { color: $coffee-bean; letter-spacing: -.025em; }
+.eyebrow { color: $faded-copper; font-size: .78rem; font-weight: 800; letter-spacing: .15em; }
+.intro-text { max-width: 42rem; color: rgba($color-text, .78); }
+
+// ---------------------------------------------------------------------------
+// Карточки богов
+// ---------------------------------------------------------------------------
+.god-card {
+  border: 0;
+  border-radius: .75rem;
+  overflow: hidden;
+  @include card-hover;
+  .card-body { padding: 1.15rem; }
+  .card-title { color: $coffee-bean; font-weight: 750; }
+  .card-text { color: rgba($coffee-bean, .85); font-size: .95rem; }
+  .card-meta { color: rgba($coffee-bean, .7); font-weight: 600; }
+}
+.god-card-1 { background: #E6CCB2; }
+.god-card-2 { background: #DCB793; }
+.god-card-3 { background: #D2A374; }
+.god-card-4 { background: #C88E56; }
+.god-card-5 { background: #B87A3C; }
+
+.image-wrap { height: 260px; position: relative; overflow: hidden; background: #f0e6d8; }
+.god-image {
+  @include cover-image;
+  transition: transform .3s ease;
+}
+.god-card:hover .god-image { transform: scale(1.05); }
+.god-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba($coffee-bean, .45);
+  font-size: 2.5rem;
+}
+.god-type {
+  position: absolute;
+  top: .75rem;
+  left: .75rem;
+  max-width: calc(100% - 1.5rem);
+  white-space: normal;
+  text-align: left;
+  padding: .4rem .7rem;
+  background: $faded-copper;
+  color: white;
+  font-size: .72rem;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+.god-card-1 .god-type { background: #A77854; }
+.god-card-2 .god-type { background: #966F4F; }
+.god-card-3 .god-type { background: #856345; }
+.god-card-4 .god-type { background: #74563D; }
+.god-card-5 .god-type { background: #63482F; }
+
+// ---------------------------------------------------------------------------
+// Блок «О проекте» и пустое состояние
+// ---------------------------------------------------------------------------
+.about-panel { @include soft-panel; }
+.about-panel h2 { color: $coffee-bean; }
+
+.empty-state {
+  @include soft-panel;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: rgba($color-text, .8);
+  border-style: dashed;
+  .empty-state-icon { font-size: 2.5rem; color: $faded-copper; }
+}
+
+// ---------------------------------------------------------------------------
+// Детальная страница (действие show)
+// ---------------------------------------------------------------------------
+.breadcrumb {
+  --bs-breadcrumb-divider-color: #{$faded-copper};
+  a { color: $faded-copper; text-decoration: none; &:hover { color: $coffee-bean; } }
+}
+.detail-panel {
+  @include soft-panel;
+  padding: 1.5rem;
+}
+.detail-image-wrap {
+  overflow: hidden;
+  border-radius: .75rem;
+  background: #f0e6d8;
+  height: 100%;
+  min-height: 260px;
+  max-height: 560px;
+}
+.detail-image {
+  @include cover-image;
+}
+.god-type-static {
+  display: inline-block;
+  padding: .45rem .8rem;
+  background: $faded-copper;
+  color: white;
+  font-size: .74rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.detail-meta {
+  dt { color: $coffee-bean; font-weight: 700; }
+  dd { color: rgba($color-text, .85); }
+}
+
+// ---------------------------------------------------------------------------
+// Формы создания и редактирования
+// ---------------------------------------------------------------------------
+.form-panel {
+  @include soft-panel;
+  padding: 1.5rem;
+  background: #fffaf5;
+}
+.form-label { color: $coffee-bean; font-weight: 600; }
+.form-control, .form-select {
+  border-color: rgba($coffee-bean, .25);
+  &:focus {
+    border-color: $toffee-brown;
+    box-shadow: 0 0 0 .2rem rgba($toffee-brown, .2);
+  }
+}
+.form-text { color: rgba($color-text, .65); }
+.image-preview {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: .75rem;
+  background: #f0e6d8;
+}
+.required-mark { color: $color-danger; }
+
+// ---------------------------------------------------------------------------
+// Уведомления
+// ---------------------------------------------------------------------------
+.alert-success {
+  color: #3f5131;
+  background: #e8f0dd;
+  border-color: #c9dbb3;
+}
+.toast { background: #fffaf5; color: $color-text; }
+.toast-mark { color: $toffee-brown; font-size: 1.2rem; }
+
+// ---------------------------------------------------------------------------
+// Подвал
+// ---------------------------------------------------------------------------
+.site-footer { color: white; }
+.footer-author { font-size: .9rem; }
+.social-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 2px solid $tan; color: $tan; text-decoration: none; font-weight: 700;
+  transition: background-color .2s ease, color .2s ease;
+  &:hover { background: $tan; color: $coffee-bean; }
+}
+
+// ---------------------------------------------------------------------------
+// Адаптивность и собственный брейкпоинт wide
+// ---------------------------------------------------------------------------
+@media (min-width: 1600px) {
+  .container { max-width: 1540px; }
+  .image-wrap { height: 300px; }
+}
+
+@media (min-width: 1200px) {
+  .gods-grid { --bs-gutter-x: 1.5rem; --bs-gutter-y: 1.5rem; }
+}
+
+@media (max-width: 575.98px) {
+  .image-wrap { height: 240px; }
+  .intro { text-align: center; }
+  .page-title { font-size: 2rem; }
+  .detail-panel, .form-panel { padding: 1.1rem; }
+  .detail-meta dt { margin-top: .5rem; }
+}
